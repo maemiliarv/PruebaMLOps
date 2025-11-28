@@ -1,0 +1,34 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    params:
+      - data.test_size
+      - data.random_state
+    deps:
+      - src/prepare.py
+      - data/raw/dataset.csv
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train:
+    cmd: python src/train.py
+    params:
+      - model.C
+      - model.max_iter
+      - data.random_state
+    deps:
+      - src/train.py
+      - data/processed/train.csv
+      - params.yaml
+    outs:
+      - models/model.joblib
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - models/model.joblib
+      - data/processed/test.csv
+    metrics:
+      - metrics/metrics.json

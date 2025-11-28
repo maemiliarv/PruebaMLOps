@@ -1,0 +1,19 @@
+# Python / venv
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
+
+# Artefactos generados (se regeneran)
+models/model.joblib
+metrics/metrics.json
+
+# DVC cache local
+.dvc/cache/
+.dvc/tmp/
+
+*.log
